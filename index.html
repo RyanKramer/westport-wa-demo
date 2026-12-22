@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience Westport, Washington — Coastal Tourism Prototype | DynamicDuo LLC</title>
+  <meta name="description" content="Explore Westport, WA: Pacific Northwest surfing, charter fishing, Washington's tallest lighthouse, razor clamming, cranberry harvests, and year-round coastal getaways." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%230D2230'/%3E%3Cpath d='M19 6L22.5 14H15.5L19 6Z' fill='%23E8913A'/%3E%3Crect x='16.5' y='14' width='5' height='13' fill='%23F6F4EF'/%3E%3Cpath d='M7 29.5C11 26.5 15 32 19 29.5C23 27 27 32 31 29.5' stroke='%236FE3D5' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Prototype Disclosure & Live Coastal Telemetry Bar -->
+  <div class="telemetry-bar" role="region" aria-label="Coastal conditions and prototype notice">
+    <div class="container telemetry-inner">
+      <div class="telemetry-left">
+        <span class="coord-pill">46°53′N 124°06′W · POINT CHEHALIS, WA</span>
+        <span class="telemetry-sep" aria-hidden="true">|</span>
+        <span id="telemetry-status" class="telemetry-status">Winter King Tides · Swell 7–9 ft @ 14s · Lighthouse Open Thu–Sun</span>
+      </div>
+      <div class="telemetry-right">
+        <span class="proto-badge">RFP Concept Prototype · DynamicDuo LLC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="9" fill="#0D2230"/>
+          <path d="M19 6L22.5 14H15.5L19 6Z" fill="#E8913A"/>
+          <rect x="16.5" y="14" width="5" height="13" fill="#F6F4EF"/>
+          <path d="M7 29.5C11 26.5 15 32 19 29.5C23 27 27 32 31 29.5" stroke="#6FE3D5" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="19" cy="11.5" r="2" fill="#0D2230"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Experience Westport</span>
+          <span class="brand-sub">WASHINGTON COAST · EST. 1914</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#explore">Explore</a>
+        <a href="#coastal-map">Harbor Map</a>
+        <a href="#events">Events</a>
+        <a href="#stay">Stay Overnight</a>
+        <a href="#voices">Local Voices</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="open-submit-modal">
+          Submit Event / Story
+        </button>
+        <button type="button" class="btn btn-kelp btn-sm" id="open-trip-drawer" aria-controls="trip-drawer" aria-expanded="false">
+          Trip Planner <span class="count-badge" id="trip-count">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="hero-chart-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <radialGradient id="beaconGlow" cx="76%" cy="28%" r="42%">
+              <stop offset="0%" stop-color="#E8913A" stop-opacity="0.26"/>
+              <stop offset="55%" stop-color="#2A8C82" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#0D2230" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="720" fill="url(#beaconGlow)"/>
+          <g stroke="#6FE3D5" stroke-opacity="0.12" stroke-width="1">
+            <path d="M-40 540 C 260 450, 480 610, 820 510 C 1100 430, 1280 540, 1480 480"/>
+            <path d="M-40 585 C 260 495, 480 655, 820 555 C 1100 475, 1280 585, 1480 525"/>
+            <path d="M-40 630 C 260 540, 480 700, 820 600 C 1100 520, 1280 630, 1480 570"/>
+            <circle cx="1110" cy="210" r="110" stroke-dasharray="4 6"/>
+            <circle cx="1110" cy="210" r="185" stroke-dasharray="2 8"/>
+            <circle cx="1110" cy="210" r="260" stroke-dasharray="6 10"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="season-switcher" role="group" aria-label="Choose a Westport season">
+            <span class="switcher-label">SEASONAL FOCUS:</span>
+            <button type="button" class="season-pill active" data-season="winter" aria-pressed="true">Winter Storm &amp; King Tides</button>
+            <button type="button" class="season-pill" data-season="spring" aria-pressed="false">Spring Whales &amp; Clams</button>
+            <button type="button" class="season-pill" data-season="summer" aria-pressed="false">Summer Surf &amp; Charters</button>
+            <button type="button" class="season-pill" data-season="fall" aria-pressed="false">Fall Cranberry Harvest</button>
+          </div>
+
+          <h1 id="hero-title">Where the Pacific Meets Point Chehalis.</h1>
+          <p id="hero-lead" class="hero-lead">
+            Trade city drizzle for dramatic King Tides, steaming sourdough clam chowder, uncrowded winter swells at The Jetty, and cozy marina cottages. Westport is closer than you think—and unforgettable when you stay two nights.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#stay" class="btn btn-amber">Plan a 2-Night Coastal Stay</a>
+            <a href="#explore" class="btn btn-outline-light">Explore 14 Local Spots</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Westport destination highlights">
+            <div class="stat-item">
+              <span class="stat-num">107 ft</span>
+              <span class="stat-label">Tallest Lighthouse in WA</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">18 mi</span>
+              <span class="stat-label">South Beach Shoreline</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">1h 15m</span>
+              <span class="stat-label">From Olympia on US-12</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">Year-Round</span>
+              <span class="stat-label">Surf, Oysters &amp; Charters</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Coastal Console: Drive-Time & Tide Telemetry -->
+        <aside class="coastal-console" aria-label="Interactive drive-time calculator and tide forecast">
+          <div class="console-header">
+            <span class="console-kicker">SOUTH BEACH PLANNER</span>
+            <span class="console-tag" id="season-badge">OFF-SEASON SPOTLIGHT</span>
+          </div>
+
+          <div class="console-block">
+            <label for="origin-select" class="console-label">How far are you from Westport?</label>
+            <select id="origin-select" class="console-select">
+              <option value="olympia">Olympia, WA (~1 hr 15 min · 69 mi)</option>
+              <option value="tacoma">Tacoma, WA (~1 hr 30 min · 96 mi)</option>
+              <option value="seatac">SeaTac Airport (~2 hr 15 min · 118 mi)</option>
+              <option value="seattle" selected>Seattle, WA (~2 hr 30 min · 130 mi)</option>
+              <option value="portland">Portland, OR (~3 hr 00 min · 165 mi)</option>
+              <option value="portangeles">Port Angeles, WA (~3 hr 15 min · 152 mi)</option>
+            </select>
+            <div class="drive-result" id="drive-result" aria-live="polite">
+              <div class="drive-metric">
+                <strong id="drive-time">2 hr 30 min</strong>
+                <span id="drive-dist">130 miles via I-5 S &amp; US-12 W</span>
+              </div>
+              <p id="drive-tip" class="drive-tip">Leave Friday by 2 PM to catch sunset from the Westport Marina Observation Tower and dinner at Bennett's Fish Shack.</p>
+            </div>
+          </div>
+
+          <div class="console-block tide-block">
+            <div class="tide-head">
+              <span class="console-label">Point Chehalis Tide &amp; Swell Curve</span>
+              <span class="mono-small" id="tide-window">High +10.4 ft · 11:40 AM</span>
+            </div>
+            <svg class="tide-svg" viewBox="0 0 340 92" role="img" aria-label="Point Chehalis daily tide curve chart">
+              <defs>
+                <linearGradient id="tideFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6FE3D5" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#6FE3D5" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="68" x2="340" y2="68" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 3"/>
+              <path id="tide-area" d="M0 70 C 45 78, 85 20, 145 20 C 205 20, 235 76, 285 68 C 310 64, 325 45, 340 42 L 340 92 L 0 92 Z" fill="url(#tideFill)"/>
+              <path id="tide-line" d="M0 70 C 45 78, 85 20, 145 20 C 205 20, 235 76, 285 68 C 310 64, 325 45, 340 42" stroke="#6FE3D5" stroke-width="2.5" fill="none"/>
+              <circle cx="145" cy="20" r="4.5" fill="#E8913A" stroke="#0D2230" stroke-width="2"/>
+              <text x="12" y="86" fill="#B5CBD8" font-size="9" font-family="JetBrains Mono, monospace">06:00</text>
+              <text x="125" y="86" fill="#F6F4EF" font-size="9" font-family="JetBrains Mono, monospace">12:00 HIGH</text>
+              <text x="260" y="86" fill="#B5CBD8" font-size="9" font-family="JetBrains Mono, monospace">18:00 LOW</text>
+            </svg>
+            <div class="access-note">
+              <strong>Accessible Coast:</strong> Reserve <strong>David's Chair</strong>—a free all-terrain beach track chair—plus the ADA concrete boardwalk at Westport Light State Park.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Explore Directory Section -->
+    <section id="explore" class="section section-sand">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">AUTHENTIC WESTPORT DIRECTORY</p>
+            <h2>Surf, Charters, Landmarks, Seafood &amp; Stays</h2>
+          </div>
+          <p class="section-sub">
+            Every spot below is real, locally rooted on the South Beach peninsula, and ready to add to your custom Westport itinerary.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filter Westport destinations">
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill active" data-cat="all" aria-pressed="true">All (14)</button>
+            <button type="button" class="filter-pill" data-cat="surf" aria-pressed="false">Surf &amp; Beaches</button>
+            <button type="button" class="filter-pill" data-cat="marina" aria-pressed="false">Marina &amp; Fishing</button>
+            <button type="button" class="filter-pill" data-cat="culture" aria-pressed="false">Landmarks &amp; Culture</button>
+            <button type="button" class="filter-pill" data-cat="food" aria-pressed="false">Eat &amp; Drink</button>
+            <button type="button" class="filter-pill" data-cat="stay" aria-pressed="false">Stay Overnight</button>
+          </div>
+          <div class="search-wrap">
+            <label for="place-search" class="sr-only">Search Westport places</label>
+            <input type="search" id="place-search" placeholder="Search lighthouse, surf, oysters, cottages…" />
+          </div>
+        </div>
+
+        <div id="places-grid" class="places-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Point Chehalis Harbor & Coastline Map -->
+    <section id="coastal-map" class="section section-deep">
+      <div class="container">
+        <div class="section-header section-header-light">
+          <div>
+            <p class="eyebrow eyebrow-kelp">INTERACTIVE HARBOR CHART</p>
+            <h2>Navigate Point Chehalis &amp; South Beach</h2>
+          </div>
+          <p class="section-sub section-sub-light">
+            Select any beacon on the chart to inspect local access tips, drive minutes from Westport Marina, and add the stop to your trip.
+          </p>
+        </div>
+
+        <div class="map-layout">
+          <div class="chart-frame">
+            <svg viewBox="0 0 680 420" class="peninsula-svg" role="group" aria-label="Interactive nautical chart of Westport, Point Chehalis, Grays Harbor, and South Beach">
+              <rect width="680" height="420" rx="14" fill="#102B3D"/>
+              <!-- Nautical grid -->
+              <g stroke="rgba(111,227,213,0.12)" stroke-width="1">
+                <line x1="0" y1="84" x2="680" y2="84"/>
+                <line x1="0" y1="168" x2="680" y2="168"/>
+                <line x1="0" y1="252" x2="680" y2="252"/>
+                <line x1="0" y1="336" x2="680" y2="336"/>
+                <line x1="136" y1="0" x2="136" y2="420"/>
+                <line x1="272" y1="0" x2="272" y2="420"/>
+                <line x1="408" y1="0" x2="408" y2="420"/>
+                <line x1="544" y1="0" x2="544" y2="420"/>
+              </g>
+              <!-- Ocean labels -->
+              <text x="34" y="60" fill="#6FE3D5" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="2">PACIFIC OCEAN</text>
+              <text x="455" y="70" fill="#6FE3D5" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="2">GRAYS HARBOR</text>
+              <text x="530" y="388" fill="#8BB2C5" font-size="10" font-family="JetBrains Mono, monospace">SR-105 TO ABERDEEN →</text>
+
+              <!-- Peninsula Landmass -->
+              <path d="M 225 110 C 260 88, 340 90, 395 118 C 440 140, 445 190, 420 235 C 400 272, 430 330, 485 420 L 235 420 C 215 340, 200 265, 208 205 C 212 165, 205 128, 225 110 Z" fill="#1F4A5C" stroke="#6FE3D5" stroke-width="2"/>
+              <!-- Jetty arm -->
+              <path d="M 225 110 L 148 92" stroke="#E8913A" stroke-width="5" stroke-linecap="round"/>
+              <text x="90" y="82" fill="#E8913A" font-size="10" font-family="JetBrains Mono, monospace">SOUTH JETTY</text>
+              <!-- Marina basin cutout -->
+              <path d="M 380 128 C 405 142, 412 172, 392 188 L 368 175 C 378 162, 376 144, 362 135 Z" fill="#0D2230" stroke="#6FE3D5" stroke-width="1.5"/>
+              <!-- Dune trail dashed line -->
+              <path d="M 220 140 C 212 195, 214 250, 226 310" stroke="#F6F4EF" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>
+
+              <!-- Clickable Map Pins -->
+              <g class="map-pin active" data-pin="jetty" tabindex="0" role="button" aria-label="1: The Jetty at Westhaven State Park">
+                <circle cx="212" cy="122" r="14" fill="#E8913A" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="212" y="126" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">1</text>
+              </g>
+              <g class="map-pin" data-pin="marina" tabindex="0" role="button" aria-label="2: Westport Marina and Observation Tower">
+                <circle cx="388" cy="154" r="14" fill="#6FE3D5" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="388" y="158" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">2</text>
+              </g>
+              <g class="map-pin" data-pin="lighthouse" tabindex="0" role="button" aria-label="3: Grays Harbor Lighthouse">
+                <circle cx="268" cy="238" r="14" fill="#6FE3D5" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="268" y="242" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">3</text>
+              </g>
+              <g class="map-pin" data-pin="halfmoon" tabindex="0" role="button" aria-label="4: Half Moon Bay and Dune Trail">
+                <circle cx="218" cy="196" r="14" fill="#6FE3D5" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="218" y="200" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">4</text>
+              </g>
+              <g class="map-pin" data-pin="twinharbors" tabindex="0" role="button" aria-label="5: Twin Harbors State Park">
+                <circle cx="242" cy="348" r="14" fill="#6FE3D5" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="242" y="352" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">5</text>
+              </g>
+              <g class="map-pin" data-pin="cranberry" tabindex="0" role="button" aria-label="6: Cranberry Museum and South Beach Bogs">
+                <circle cx="348" cy="376" r="14" fill="#6FE3D5" stroke="#0D2230" stroke-width="2.5"/>
+                <text aria-hidden="true" x="348" y="380" text-anchor="middle" fill="#0D2230" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">6</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pin-inspector" id="pin-inspector" aria-live="polite">
+            <span class="inspector-kicker" id="pin-cat">BEACON 01 · SURF &amp; BEACHES</span>
+            <h3 id="pin-title">The Jetty at Westhaven State Park</h3>
+            <p id="pin-desc">Washington's most consistent sand-bottom surf break. Protected by the South Jetty, with beginner-friendly waves, local lessons via Steepwater Surf Shop and Bigfoot Surf, and dramatic winter storm-watching.</p>
+            <dl class="pin-facts">
+              <div><dt>From Marina</dt><dd id="pin-drive">4 min drive / 10 min bike</dd></div>
+              <div><dt>Best Season</dt><dd id="pin-best">Year-round (Fall–Winter peak swell)</dd></div>
+              <div><dt>Accessibility</dt><dd id="pin-access">Paved parking &amp; viewing overlooks</dd></div>
+            </dl>
+            <div class="pin-actions">
+              <button type="button" class="btn btn-amber" id="pin-add-btn">Add to My Trip</button>
+              <a href="#stay" class="btn btn-outline-light">Nearby Lodging</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027-2028 Seasonal Events Calendar (Solves live site's 404 /events route) -->
+    <section id="events" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">YEAR-ROUND EVENTS CALENDAR</p>
+            <h2>Every Season Brings a Reason to Stay Overnight</h2>
+          </div>
+          <div class="event-filters" role="group" aria-label="Filter events by season">
+            <button type="button" class="event-tab active" data-ev="all" aria-pressed="true">All Events</button>
+            <button type="button" class="event-tab" data-ev="offseason" aria-pressed="false">Off-Season &amp; Midweek</button>
+            <button type="button" class="event-tab" data-ev="spring-summer" aria-pressed="false">Spring &amp; Summer</button>
+            <button type="button" class="event-tab" data-ev="fall-winter" aria-pressed="false">Fall &amp; Winter</button>
+          </div>
+        </div>
+
+        <div id="events-grid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stay Overnight & Midweek Conversion Strip (RCW 67.28 Lodging Tax Priority) -->
+    <section id="stay" class="section section-sand">
+      <div class="container">
+        <div class="stay-banner">
+          <div class="stay-copy">
+            <p class="eyebrow">STAY OVERNIGHT IN WESTPORT</p>
+            <h2>Midweek &amp; Off-Season Stays: More Coast, Zero Crowds</h2>
+            <p>
+              Westport rewards visitors who linger past sunset. Book a two-night stay Sunday through Thursday to pair empty surf breaks, dawn charter departures from the Marina, and cozy fireplace cottages with lower midweek rates.
+            </p>
+            <ul class="stay-bullets">
+              <li><strong>Direct Lodging Referrals:</strong> Click-tracked referrals to Westport motels, inns, marina cottages, and vacation rentals—zero OTA commissions.</li>
+              <li><strong>Midweek Passport Perks:</strong> Seasonal dining and lighthouse bundles designed to shift weekend demand into Tue–Thu overnight stays.</li>
+              <li><strong>50+ Mile Weekend Escapes:</strong> Easy Friday–Sunday drive from Olympia, Tacoma, Seattle, and Portland.</li>
+            </ul>
+          </div>
+          <div class="stay-cards">
+            <article class="stay-card">
+              <span class="stay-tag">MARINA &amp; BAY VIEWS</span>
+              <h3>Marina Cottages</h3>
+              <p>Rustic-chic cottages facing the harbor with kitchenettes, electric fireplaces, private porches, and outdoor fire pits.</p>
+              <button type="button" class="btn btn-kelp btn-sm add-lodging-btn" data-id="marina-cottages">Add Stay to Trip</button>
+            </article>
+            <article class="stay-card">
+              <span class="stay-tag">BOUTIQUE COASTAL MOTEL</span>
+              <h3>South Bay Inn</h3>
+              <p>Renovated 1966-vintage coastal motel with 21 kitchenette rooms, A/C, and a 3-bedroom vacation home for fishing crews or families.</p>
+              <button type="button" class="btn btn-kelp btn-sm add-lodging-btn" data-id="south-bay-inn">Add Stay to Trip</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locally Produced Content Hub (RFP Section 4 Priority) -->
+    <section id="voices" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">LOCALLY PRODUCED STORIES</p>
+            <h2>Voices of the South Beach Coast</h2>
+          </div>
+          <p class="section-sub">
+            Dispatches, photo essays, and short reels commissioned from Grays Harbor photographers, commercial fishermen, surf instructors, and local business owners.
+          </p>
+        </div>
+
+        <div class="voices-grid">
+          <article class="voice-card">
+            <span class="voice-meta">WINTER FEATURE · LOCAL PHOTOGRAPHER SERIES</span>
+            <h3>Wet January in Westport: Why Storm-Watchers Love King Tide Season</h3>
+            <p>How 11-foot winter tides turn the Marina Observation Tower and Half Moon Bay into Washington's best front-row seat to Pacific storms—followed by clam chowder and craft cider.</p>
+            <span class="voice-byline">Produced with Grays Harbor Coast Creatives · 4 min read</span>
+          </article>
+          <article class="voice-card">
+            <span class="voice-meta">MARITIME HERITAGE · WORKING HARBOR</span>
+            <h3>5:30 AM on Float 6: Inside Westport's Charter &amp; Dungeness Fleet</h3>
+            <p>Meet the multi-generation captains who keep one of the Pacific Northwest's largest marinas running from spring lingcod through autumn albacore tuna and winter crab season.</p>
+            <span class="voice-byline">Produced with Westport Charterboat Partners · 5 min read</span>
+          </article>
+          <article class="voice-card">
+            <span class="voice-meta">ACCESSIBLE TRAVEL · COMMUNITY STORY</span>
+            <h3>Rolling onto the Sand: Exploring Half Moon Bay with David's Chair</h3>
+            <p>How a free all-terrain track chair and the 2.1-mile paved Dune Trail make Westport's beaches and Grays Harbor Lighthouse welcoming for every mobility level.</p>
+            <span class="voice-byline">Produced with South Beach Community Partners · 3 min read</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Experience Westport, Washington</div>
+        <p class="footer-desc">
+          Official destination tourism concept prototype built for the City of Westport 2027–2028 Tourism Marketing, Website &amp; Social Media Services RFP.
+        </p>
+        <p class="footer-address">
+          801 N. Montesano St., Suite 100 · Westport, WA 98595<br />
+          Visitor Info: (360) 268-9422 · Toll-Free: 800-345-6223
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Plan Your Visit</h3>
+        <ul class="footer-links">
+          <li><a href="#explore">Surfing &amp; Beaches</a></li>
+          <li><a href="#explore">Charter Fishing &amp; Marina</a></li>
+          <li><a href="#events">2027–2028 Events Calendar</a></li>
+          <li><a href="#stay">Overnight Lodging</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Proposal Information</h3>
+        <ul class="footer-links">
+          <li>Prepared by: <strong>DynamicDuo LLC</strong></li>
+          <li>Principal: Ryan Kramer</li>
+          <li>WCAG 2.1 AA Verified · Mobile-First</li>
+          <li>Built for RCW 67.28 Lodging Tax Attribution</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Coastal Trip Planner Drawer -->
+  <div id="trip-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="trip-drawer" class="trip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">CUSTOM COASTAL ITINERARY</p>
+        <h2 id="drawer-title">Your Westport Trip</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-trip-drawer" aria-label="Close trip planner">&times;</button>
+    </div>
+
+    <div class="drawer-mode" role="group" aria-label="Trip pace">
+      <button type="button" class="mode-btn active" data-mode="weekend" aria-pressed="true">2-Night Weekend</button>
+      <button type="button" class="mode-btn" data-mode="midweek" aria-pressed="false">Midweek Escape (Save)</button>
+    </div>
+
+    <div id="trip-list" class="trip-list"></div>
+
+    <div class="drawer-footer">
+      <p id="trip-summary" class="trip-summary">2 stops saved · Ready for your South Beach getaway.</p>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-kelp" id="copy-trip-btn">Copy Itinerary</button>
+        <button type="button" class="btn btn-ghost" id="clear-trip-btn">Clear</button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Submit Local Event / Story Modal -->
+  <div id="modal-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="submit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">LOCAL PARTNER &amp; CREATOR PORTAL</p>
+        <h2 id="modal-title">Submit a Westport Event or Local Story</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-submit-modal" aria-label="Close modal">&times;</button>
+    </div>
+    <form id="partner-form" class="partner-form">
+      <div class="form-field">
+        <label for="sub-type">Submission Type</label>
+        <select id="sub-type" required>
+          <option value="event">Community / Tourism Event Listing</option>
+          <option value="story">Local Story / Photography Pitch (Grays Harbor Creator)</option>
+          <option value="lodging">Lodging Midweek / Off-Season Special</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="sub-name">Your Name or Business</label>
+        <input id="sub-name" type="text" required placeholder="e.g., Harbor Charter Co. or Coastal Photographer" />
+      </div>
+      <div class="form-field">
+        <label for="sub-title">Event or Story Title</label>
+        <input id="sub-title" type="text" required placeholder="e.g., Winter Razor Clam &amp; Chowder Weekend" />
+      </div>
+      <div class="form-field">
+        <label for="sub-details">Details &amp; Dates</label>
+        <textarea id="sub-details" rows="3" required placeholder="Share dates, location, and how it attracts overnight visitors to Westport..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-amber">Send to Editorial Calendar</button>
+        <button type="button" class="btn btn-ghost" id="cancel-submit-modal">Cancel</button>
+      </div>
+      <p id="form-status" class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
