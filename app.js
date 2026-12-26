@@ -369,3 +369,43 @@ renderPlaces();
 renderEvents();
 renderTrip();
 selectPin("jetty");
+
+/* Mobile polish: Menu drawer for primary navigation */
+(function () {
+  var btn = document.getElementById("menuToggle");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    btn.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+  }
+  btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+  });
+  var mq = window.matchMedia("(min-width: 1025px)");
+  var onChange = function () { if (mq.matches) setOpen(false); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+})();
+
+/* Mobile polish: Trip Planner reachable from the Menu drawer on compact phones */
+(function () {
+  var proxy = document.getElementById("navTripProxy");
+  var trip = document.getElementById("open-trip-drawer");
+  var nav = document.getElementById("mainNav");
+  var btn = document.getElementById("menuToggle");
+  if (!proxy || !trip) return;
+  proxy.addEventListener("click", function () {
+    if (nav) nav.classList.remove("is-open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    trip.click();
+  });
+  var src = document.getElementById("trip-count");
+  var dst = document.getElementById("nav-trip-count");
+  if (src && dst && window.MutationObserver) {
+    var sync = function () { dst.textContent = src.textContent; };
+    sync();
+    new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+  }
+})();

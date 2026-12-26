@@ -45,13 +45,16 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="#explore">Explore</a>
         <a href="#coastal-map">Harbor Map</a>
         <a href="#events">Events</a>
         <a href="#stay">Stay Overnight</a>
         <a href="#voices">Local Voices</a>
+        <button type="button" class="nav-trip-proxy" id="navTripProxy">Trip Planner <span class="count-badge" id="nav-trip-count">2</span></button>
       </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav"><span class="menu-toggle-bars" aria-hidden="true"></span> Menu</button>
 
       <div class="header-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="open-submit-modal">
